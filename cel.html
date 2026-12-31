@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canta Aí · Entrar na festa</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="cel">
+  <div><span class="logo">CANTA AÍ</span></div>
+
+  <form class="card" id="entrar">
+    <h2>Quem vai cantar?</h2>
+    <input id="nome" maxlength="20" placeholder="Seu nome ou apelido" required>
+    <input id="sala" maxlength="6" placeholder="Código da sala (está na TV)" required>
+    <button class="verm">Entrar na festa</button>
+  </form>
+
+  <div id="festa" hidden style="display:flex;flex-direction:column;gap:18px">
+    <p id="status">Procurando a TV…</p>
+
+    <section class="card"><h3 id="agora">Palco livre</h3><p id="agoraMusica"></p>
+      <div id="micArea" hidden><button class="verde" id="mic">🎙️ Sua vez! Ligar microfone para pontuar</button><p id="micInfo"></p></div>
+      <div id="votoArea" hidden><p>Que nota você dá?</p><div class="linha votos">
+        <button data-n="1">1⭐</button><button data-n="2">2⭐</button><button data-n="3">3⭐</button><button data-n="4">4⭐</button><button data-n="5">5⭐</button></div></div>
+    </section>
+
+    <form class="card" id="pedir">
+      <h3>Escolher música <small id="conta"></small></h3>
+      <input id="busca" placeholder="Nome da música ou cantor">
+      <button type="button" class="claro" id="procurar">🔎 Procurar karaokê no YouTube</button>
+      <input id="link" placeholder="Cole aqui o link do YouTube" inputmode="url" required>
+      <button class="verm">Entrar na fila</button>
+      <p id="aviso" role="status"></p>
+    </form>
+
+    <section class="card" id="selfie">
+      <h3>📸 Apareça na TV</h3>
+      <video id="previa" playsinline muted hidden></video>
+      <div class="linha"><button data-gravar="video">Vídeo 3 s</button><button data-gravar="quadros">Selfie GIF</button></div>
+      <label class="btn claro">Mandar GIF ou foto<input type="file" id="arquivo" accept="image/*" hidden></label>
+      <p id="avisoMidia" role="status"></p>
+    </section>
+
+    <section class="card"><h3>🎟️ Fila</h3><ol id="fila"></ol></section>
+    <section class="card"><h3>🏆 Ranking</h3><ol id="ranking"></ol></section>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="comum.js"></script><script src="cel.js"></script>
+</body>
+</html>
