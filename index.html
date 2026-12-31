@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canta Aí Kikko · TV</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="abrir">
+  <div class="logo" style="font-size:8vmin">CANTA AÍ KIKKO</div>
+  <h1>Bora abrir o palco?</h1>
+  <button id="ok" style="font-size:5vmin">OK · Começar a festa</button>
+  <a href="cel.html" style="color:#fff">Estou no celular e quero entrar numa festa</a>
+</div>
+<main class="tv">
+  <header>
+    <span class="logo">CANTA AÍ KIKKO</span>
+    <span id="status">Conectando…</span>
+    <span><button class="claro" id="pausaMidia">Selfies: ligadas</button> <button class="claro" id="encerrar">Encerrar festa</button></span>
+  </header>
+  <div class="palco">
+    <section class="centro">
+      <div class="tela card" id="espera"><h1>O palco tá livre!</h1><p>Aponte a câmera do celular para o QR code e escolha sua música.</p></div>
+      <div class="tela card" id="intro" hidden><p>Se prepara…</p><h1 id="introNome"></h1><p id="introMusica"></p><button id="ja">Começar já</button></div>
+      <div class="tela card" id="video" hidden><div id="player"></div></div>
+      <div class="tela card" id="votacao" hidden><h1>Votem agora! ⭐</h1><p>Dê de 1 a 5 estrelas no seu celular</p><p id="contagem"></p></div>
+      <div class="tela card" id="resultado" hidden><p id="resNome"></p><div class="nota" id="resNota"></div><p id="resFrase"></p></div>
+    </section>
+    <aside>
+      <div class="card entrar"><div id="qr"></div><div>Sala <b id="codigo"></b></div></div>
+      <div class="card lista"><h3>🎟️ Fila</h3><ol id="fila"></ol><h3 style="margin-top:2vh">🏆 Ranking</h3><ol id="ranking"></ol></div>
+      <button class="verm" id="pular" hidden>Encerrar esta música</button>
+    </aside>
+  </div>
+</main>
+<div id="midia" class="card" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="config.js"></script><script src="comum.js"></script><script src="tv.js"></script>
+</body>
+</html>
